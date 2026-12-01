@@ -1,0 +1,10 @@
+# Runtime dependencies: NONE. LoadForge's engine, sample API, metrics,
+# thresholds, and JSON/CSV/HTML reporting are built entirely on the
+# Python standard library (http.server, threading, urllib, json, csv).
+#
+# Optional, for richer reports:
+matplotlib>=3.5   # used only to render PNG charts embedded in the HTML report
+
+# Dev/test tooling:
+pytest>=7.0
+ruff>=0.4
