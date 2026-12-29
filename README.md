@@ -92,7 +92,7 @@ both overall and broken down per request label (e.g. `GET /health`).
 `min_rps`) and `evaluate_thresholds()` returns a per-check PASS/FAIL plus an
 overall `passed` flag. The CLI exposes these as `--max-error-rate`,
 `--max-avg-latency`, `--max-p95`, `--min-rps` and exits non-zero on failure
-(useful for CI gating).
+(useful for CI gating). A run that records no requests always fails.
 
 ## Testing
 

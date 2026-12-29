@@ -42,3 +42,10 @@ def test_min_rps_failure_is_detected():
     rps_check = next(c for c in result.checks if c.name == "rps")
     assert rps_check.passed is False
     assert result.passed is False
+
+
+def test_run_with_no_requests_fails():
+    metrics = calculate_metrics([], wall_clock_s=1)
+    result = evaluate_thresholds(metrics, Thresholds())
+    assert result.passed is False
+    assert [c.name for c in result.checks if not c.passed] == ["total_requests"]

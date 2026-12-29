@@ -35,6 +35,14 @@ class ThresholdResult:
 def evaluate_thresholds(metrics, thresholds: Thresholds) -> ThresholdResult:
     """``metrics`` is a metrics.calculator.MetricsReport."""
     checks = [
+        # A run that sent nothing has 0% errors and 0ms latency; it must not pass.
+        ThresholdCheck(
+            name="total_requests",
+            passed=metrics.total_requests >= 1,
+            actual=metrics.total_requests,
+            limit=1,
+            comparison=">=",
+        ),
         ThresholdCheck(
             name="error_rate_pct",
             passed=metrics.error_rate_pct <= thresholds.max_error_rate_pct,
